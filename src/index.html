@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;">
+  <title>WAVE</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">≈</span><span>WAVE</span></div>
+      <div class="tabs" id="tabs">
+        <button class="tab active" id="homeTab"><span class="tab-dot"></span> Новая вкладка</button>
+        <button class="new-tab" id="newTab" aria-label="Новая вкладка">+</button>
+      </div>
+      <div class="window-actions">
+        <button class="icon-btn" id="minBtn" title="Свернуть">−</button>
+        <button class="icon-btn close" id="closeBtn" title="Закрыть">×</button>
+      </div>
+    </header>
+
+    <nav class="toolbar">
+      <div class="nav-actions">
+        <button class="round-btn" id="backBtn" title="Назад">←</button>
+        <button class="round-btn" id="forwardBtn" title="Вперёд">→</button>
+        <button class="round-btn" id="reloadBtn" title="Обновить">↻</button>
+      </div>
+      <form class="address-wrap" id="addressForm">
+        <span class="secure-icon">◈</span>
+        <input id="address" autocomplete="off" spellcheck="false"
+               placeholder="Введите адрес или поисковый запрос" />
+        <button class="go-btn" type="submit">Перейти</button>
+      </form>
+      <div class="toolbar-actions">
+        <button class="round-btn" id="bookmarkBtn" title="Добавить в закладки">☆</button>
+        <button class="round-btn" id="menuBtn" title="Меню">···</button>
+      </div>
+    </nav>
+
+    <main class="content">
+      <section class="home" id="home">
+        <div class="glow glow-one"></div><div class="glow glow-two"></div>
+        <div class="home-content">
+          <div class="eyebrow"><span class="pulse"></span> YOUR SPACE ON THE WEB</div>
+          <div class="hero-logo">W<span>≈</span>VE</div>
+          <p class="tagline">Плыви по интернету.</p>
+          <form class="search-box" id="homeSearch">
+            <span>⌕</span>
+            <input id="homeQuery" placeholder="Что будем искать?" autocomplete="off" />
+            <button type="submit">→</button>
+          </form>
+          <div class="quick-links">
+            <button class="quick-link" data-url="https://www.youtube.com"><span class="quick-icon youtube">▶</span><span>YouTube</span></button>
+            <button class="quick-link" data-url="https://github.com"><span class="quick-icon github">⌘</span><span>GitHub</span></button>
+            <button class="quick-link" data-url="https://wikipedia.org"><span class="quick-icon wiki">W</span><span>Wikipedia</span></button>
+            <button class="quick-link" data-url="https://reddit.com"><span class="quick-icon reddit">●</span><span>Reddit</span></button>
+          </div>
+          <div class="home-footer">WAVE BROWSER <span>·</span> BUILT TO FLOW</div>
+        </div>
+      </section>
+      <webview id="browser" src="about:blank" partition="persist:wave" allowpopups></webview>
+    </main>
+    <div class="status" id="status">Готов к работе</div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
