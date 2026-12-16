@@ -1,13 +1,34 @@
+
 {
   "name": "wave-browser",
   "version": "0.1.0",
-  "description": "WAVE — a clean, rounded Chromium-based desktop browser concept.",
+  "description": "WAVE Browser",
   "main": "src/main.js",
+  "author": "WAVE",
   "scripts": {
     "start": "electron .",
-    "dev": "electron ."
+    "build": "electron-builder --win nsis"
   },
   "devDependencies": {
-    "electron": "^35.0.0"
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.wave.browser",
+    "productName": "WAVE Browser",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   }
 }
